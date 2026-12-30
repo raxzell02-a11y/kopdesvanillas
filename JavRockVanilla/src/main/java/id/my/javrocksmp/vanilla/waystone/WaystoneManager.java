@@ -209,14 +209,14 @@ public final class WaystoneManager implements Listener {
             waystoneNames.putIfAbsent(key, defaultLabel(tpLoc));
             waystonePasswords.put(key, confirmedPass);
             saveWaystones();
-            player.sendMessage("§dWaystone terdaftar dengan password tim/kode: §f" + confirmedPass);
+            player.sendMessage("§dWaystone terdaftar dengan password kode: §f" + confirmedPass);
             return;
         }
 
         // Wajib daftar password dulu sebelum blok waystone dipasang
         event.setCancelled(true);
         pendingActions.put(player.getUniqueId(), new PendingAction(ChatMode.REGISTER_PASSWORD, key, null));
-        player.sendMessage("§ePendaftaran Waystone: ketik §fpassword/kode tim §edi chat untuk mendaftarkan Waystone ini (atau ketik §ccancel §euntuk batal).");
+        player.sendMessage("§ePendaftaran Waystone: ketik §fpassword/kode §edi chat untuk mendaftarkan Waystone ini (atau ketik §ccancel §euntuk batal).");
     }
 
     @EventHandler
@@ -243,7 +243,7 @@ public final class WaystoneManager implements Listener {
         if (unlockedPass == null || unlockedPass.isBlank()) {
             currentMenuKeyByPlayer.put(player.getUniqueId(), key);
             pendingActions.put(player.getUniqueId(), new PendingAction(ChatMode.UNLOCK_PASSWORD, key, key));
-            player.sendMessage("§eMasukkan §fpassword/kode tim §edi chat untuk membuka daftar Waystone tim kamu (atau ketik §ccancel §euntuk batal).");
+            player.sendMessage("§eMasukkan §fpassword/kode §edi chat untuk membuka daftar Waystone kamu (atau ketik §ccancel §euntuk batal).");
             return;
         }
 
@@ -289,10 +289,10 @@ public final class WaystoneManager implements Listener {
         // Tombol ganti password/tim di slot 26
         ItemStack lockBtn = new ItemStack(Material.TRIPWIRE_HOOK);
         ItemMeta lockMeta = lockBtn.getItemMeta();
-        lockMeta.displayName(Component.text("Ganti Password / Tim (" + activePassword + ")", NamedTextColor.YELLOW)
+        lockMeta.displayName(Component.text("Ganti Password / kode (" + activePassword + ")", NamedTextColor.YELLOW)
                 .decoration(TextDecoration.ITALIC, false));
         lockMeta.lore(List.of(
-                Component.text("Klik untuk memasukkan password tim lain.", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
+                Component.text("Klik untuk memasukkan password kode lain.", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
         ));
         lockBtn.setItemMeta(lockMeta);
         gui.setItem(26, lockBtn);
@@ -313,7 +313,7 @@ public final class WaystoneManager implements Listener {
             String curKey = currentMenuKeyByPlayer.get(player.getUniqueId());
             pendingActions.put(player.getUniqueId(), new PendingAction(ChatMode.UNLOCK_PASSWORD, curKey, curKey));
             player.closeInventory();
-            player.sendMessage("§eMasukkan §fpassword/kode tim §ebaru di chat (atau ketik §ccancel §euntuk batal).");
+            player.sendMessage("§eMasukkan §fpassword/kode §ebaru di chat (atau ketik §ccancel §euntuk batal).");
             return;
         }
 
